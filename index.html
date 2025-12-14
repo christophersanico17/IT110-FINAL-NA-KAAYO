@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pokemon: {
+                            red: '#FF0000',
+                            blue: '#3B4CCA',
+                            yellow: '#FFDE00',
+                            green: '#4CAF50',
+                            purple: '#9C27B0'
+                        }
+                    },
+                    gradients: {
+                        'pokemon-hero': 'linear-gradient(135deg, #FF0000 0%, #FFDE00 100%)'
+                    }
+                }
+            },
+            plugins: [
+                function({ addUtilities }) {
+                    const newUtilities = {
+                        '.text-shadow-sm': {
+                            textShadow: '0 1px 2px rgba(0,0,0,0.5)',
+                        },
+                        '.text-shadow-md': {
+                            textShadow: '0 2px 4px rgba(0,0,0,0.5)',
+                        },
+                        '.text-shadow-lg': {
+                            textShadow: '0 4px 8px rgba(0,0,0,0.5)',
+                        },
+                    }
+                    addUtilities(newUtilities)
+                }
+            ]
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div id="app">
+        <!-- Header -->
+        <header class="bg-white shadow-md">
+            <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-pokemon-red">Pokémon App</h1>
+                <div class="space-x-4">
+                    <button class="text-gray-600 hover:text-pokemon-blue">Home</button>
+                    <button class="text-gray-600 hover:text-pokemon-blue">Discover</button>
+                    <button class="text-gray-600 hover:text-pokemon-blue">Evolution</button>
+                    <button class="text-gray-600 hover:text-pokemon-blue">Regions</button>
+                    <button class="text-gray-600 hover:text-pokemon-blue">My Team</button>
+                    <button id="login-btn" class="bg-pokemon-blue text-white px-4 py-2 rounded hover:bg-blue-700">Login</button>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="container mx-auto px-4 py-8">
+            <!-- Hero Section -->
+            <section id="hero" class="text-center py-16 bg-gradient-pokemon-hero text-black rounded-lg mb-8">
+                <h2 class="text-4xl font-bold mb-4 text-shadow-lg">Welcome to the Pokémon World</h2>
+                <p class="text-xl mb-8 text-shadow-md">Discover, evolve, and build your ultimate team!</p>
+                <button class="bg-white text-pokemon-red px-8 py-3 rounded-full font-semibold hover:bg-gray-100">Get Started</button>
+            </section>
+
+            <!-- Discover Section -->
+            <section id="discover" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-pokemon-blue">Discover Pokémon</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">Pikachu</h3>
+                        <p class="text-gray-600 mb-4">Electric type Pokémon known for its cuteness and power.</p>
+                        <button class="bg-pokemon-yellow text-black px-4 py-2 rounded hover:bg-yellow-400">Learn More</button>
+                    </article>
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">Charizard</h3>
+                        <p class="text-gray-600 mb-4">Fire/Flying type Pokémon, a fan favorite.</p>
+                        <button class="bg-pokemon-yellow text-black px-4 py-2 rounded hover:bg-yellow-400">Learn More</button>
+                    </article>
+                    <article class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold mb-2">Bulbasaur</h3>
+                        <p class="text-gray-600 mb-4">Grass/Poison type, the starter Pokémon.</p>
+                        <button class="bg-pokemon-yellow text-black px-4 py-2 rounded hover:bg-yellow-400">Learn More</button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Evolution Section -->
+            <section id="evolution" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-pokemon-green">Pokémon Evolution</h2>
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Charmander</h3>
+                        <p class="text-sm text-gray-600">Lv. 16 →</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Charmeleon</h3>
+                        <p class="text-sm text-gray-600">Lv. 36 →</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Charizard</h3>
+                        <p class="text-sm text-gray-600">Final Evolution</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Regions Section -->
+            <section id="regions" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-pokemon-purple">Pokémon Regions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Kanto</h3>
+                        <p class="text-sm text-gray-600">The original region</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Johto</h3>
+                        <p class="text-sm text-gray-600">Home to many new Pokémon</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Hoenn</h3>
+                        <p class="text-sm text-gray-600">Tropical islands and contests</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <h3 class="font-semibold">Sinnoh</h3>
+                        <p class="text-sm text-gray-600">Snowy mountains and myths</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Team Section -->
+            <section id="my-team" class="mb-16">
+                <h2 class="text-3xl font-bold text-center mb-8 text-pokemon-red">My Team</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold">Your Pokémon Team</h3>
+                        <button id="add-pokemon-btn" class="bg-pokemon-green text-white px-4 py-2 rounded hover:bg-green-700">Add Pokémon</button>
+                    </div>
+                    <div id="team-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Team members will be added here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white py-8">
+            <div class="container mx-auto px-4 text-center">
+                <p>&copy; 2023 Pokémon App. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <!-- Breeze Authentication Modals -->
+        <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+                <h3 class="text-2xl font-bold mb-4">Login</h3>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="w-full bg-pokemon-blue text-white py-2 rounded-lg hover:bg-blue-700">Login</button>
+                </form>
+                <p class="mt-4 text-center">Don't have an account? <a href="#" id="show-register" class="text-pokemon-blue">Register</a></p>
+            </div>
+        </div>
+
+        <div id="register-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+                <h3 class="text-2xl font-bold mb-4">Register</h3>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Name</label>
+                        <input type="text" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter your name">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter your password">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Confirm Password</label>
+                        <input type="password" class="w-full px-3 py-2 border rounded-lg" placeholder="Confirm your password">
+                    </div>
+                    <button type="submit" class="w-full bg-pokemon-green text-white py-2 rounded-lg hover:bg-green-700">Register</button>
+                </form>
+                <p class="mt-4 text-center">Already have an account? <a href="#" id="show-login" class="text-pokemon-blue">Login</a></p>
+            </div>
+        </div>
+
+        <!-- CRUD Modal for My Team -->
+        <div id="crud-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center">
+            <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+                <h3 id="crud-title" class="text-2xl font-bold mb-4">Add Pokémon</h3>
+                <form id="crud-form">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Pokémon Name</label>
+                        <input type="text" id="pokemon-name" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter Pokémon name" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Type</label>
+                        <select id="pokemon-type" class="w-full px-3 py-2 border rounded-lg" required>
+                            <option value="">Select type</option>
+                            <option value="fire">Fire</option>
+                            <option value="water">Water</option>
+                            <option value="grass">Grass</option>
+                            <option value="electric">Electric</option>
+                            <option value="psychic">Psychic</option>
+                            <option value="ice">Ice</option>
+                            <option value="dragon">Dragon</option>
+                            <option value="dark">Dark</option>
+                            <option value="fairy">Fairy</option>
+                        </select>
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Level</label>
+                        <input type="number" id="pokemon-level" class="w-full px-3 py-2 border rounded-lg" placeholder="Enter level" min="1" max="100" required>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button type="submit" id="crud-submit" class="flex-1 bg-pokemon-blue text-white py-2 rounded-lg hover:bg-blue-700">Add</button>
+                        <button type="button" id="crud-cancel" class="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
